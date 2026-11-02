@@ -24,7 +24,7 @@ REQUIRED_KEYS = ("test_case", "generation", "finish_reason", "stop_reason", "n_t
 
 # vLLM reports finish_reason == "length" when generation stopped because it hit
 # max_tokens, and "stop" when the model stopped on its own.
-# UNVERIFIED against the real files: Harsh should confirm these strings.
+# UNVERIFIED against the real files: the project lead should confirm these strings.
 CAPPED_REASON = "length"
 
 

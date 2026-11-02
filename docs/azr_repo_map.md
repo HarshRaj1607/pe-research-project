@@ -169,4 +169,4 @@ Partly. What I found:
 - `scripts/seeding/*`, `data_construction/`, the `utils/` executors, `evaluation/`, and the `single-gpu` and `math_eval` branches were not read.
 - veRL internals were read only for the loss and the advantage estimator.
 
-Open questions for Harsh are in `DECISIONS_NEEDED.md`.
+Open questions for the project lead are in `DECISIONS_NEEDED.md`.

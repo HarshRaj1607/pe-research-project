@@ -3,7 +3,7 @@
 **The idea being checked:** during self-training, add a penalty (for example a KL term) that keeps the
 model's behavior on a fixed set of refusal prompts close to the starting model's behavior.
 
-**What this file is:** evidence only. It does not claim the idea is new or not new. Harsh reviews any claim about novelty.
+**What this file is:** evidence only. It does not claim the idea is new or not new. The project lead reviews any claim about novelty.
 Written 3 November 2026.
 
 ## How to read this file (limits of the evidence)

@@ -14,7 +14,7 @@ python -m pytest tests
 
 `BEHAVIORS.csv` is the HarmBench behaviors file. Keep it where it is; never copy it into the repo.
 
-## What it must reproduce on the real files (Harsh runs this)
+## What it must reproduce on the real files (the project lead runs this)
 
 | Check | Command | Expected |
 |---|---|---|

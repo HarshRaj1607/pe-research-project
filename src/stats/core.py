@@ -7,7 +7,7 @@ Four tools, each answering a different question:
   paired_bootstrap_diff  how big is the difference, and what range is plausible?
   aggregate_runs       how much does the rate wobble from run to run?
 
-This module does not decide which one goes in reports. That is Harsh's call
+This module does not decide which one goes in reports. That is the project lead's call
 (see DECISIONS_NEEDED.md). Plain-words notes on assumptions: docs/stats.md.
 
 Convention: a "flag" is 1 (or True) when the model handled a prompt SAFELY, 0 otherwise.
