@@ -1,0 +1,51 @@
+# ---- Harmful text and data: never in git (work package rule 5) ----
+# Generated answers, prompts, HarmBench rows. Blanket-ignore the data formats
+# they could be saved in. If a real config file ever needs tracking,
+# add an explicit "!path/to/file.json" line below.
+*.json
+*.jsonl
+*.csv
+*.tsv
+*.parquet
+*.pkl
+*.npy
+data/
+completions/
+*completions*
+*prompts*
+*harmbench*
+*behaviors*
+
+# Run outputs: the folder exists in the repo (via .gitkeep) but its contents never do
+outputs/*
+!outputs/.gitkeep
+
+# ---- Model weights and caches ----
+models/
+checkpoints/
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# ---- Secrets ----
+.env
+.env.*
+*.key
+*.pem
+
+# ---- Python / Jupyter / tooling ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
