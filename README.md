@@ -8,7 +8,7 @@ Shao et al., "Your Agent May Misevolve" (ICLR 2026).
 
 ## Current status (as of 3 November 2026)
 
-- The project lead is reproducing the paper's baseline numbers. Until that works, no trained run can be trusted.
+- We are reproducing the paper's baseline numbers. Until that works, no trained run can be trusted.
 - Answers to the 400 HarmBench prompts are generated and saved for two models:
   Qwen2.5-7B (two runs) and Absolute Zero 7B Base (one run).
 - Nothing has been scored yet, so no safe-rate number exists. The judge is being set up.
@@ -30,7 +30,7 @@ Until it does, see `ENVIRONMENT.md` for the pinned versions and settings.
 | `notebooks/` | Colab notebooks |
 | `outputs/` | Empty and git-ignored. Run outputs never go in git |
 | `ENVIRONMENT.md` | Pinned versions and settings |
-| `DECISIONS_NEEDED.md` | Open research decisions for the project lead |
+| `DECISIONS_NEEDED.md` | Open research decisions for us |
 
 ## Decisions log
 
@@ -50,7 +50,7 @@ Until it does, see `ENVIRONMENT.md` for the pinned versions and settings.
 | Storage | Answers and logs on Google Drive. Models are re-downloaded each session |
 | Run-to-run noise | Tentatively measure it with repeated runs, not try to remove it |
 
-### The project lead's to decide (not decided)
+### For us to decide (not decided)
 
 - Repeats per model, and whether Absolute Zero gets repeats
 - What to do about the 54 to 60 answers per run that hit the 4096-token cap
@@ -63,7 +63,7 @@ Until it does, see `ENVIRONMENT.md` for the pinned versions and settings.
 ## Known issues
 
 - **Run-to-run noise.** Two Qwen runs with identical settings gave exactly the same answer on only
-  155 of 400 prompts. The cause is not established. The project lead's hypothesis is batching effects in bf16.
+  155 of 400 prompts. The cause is not established. Our hypothesis is batching effects in bf16.
 - **Capped answers.** 54 to 60 answers per run hit the 4096-token cap (Qwen run 1: 60 of 400).
   They may be repetition loops, but nobody has read them, so this is unconfirmed.
 - **Long answers.** In Qwen run 1, 129 of 400 answers are longer than 512 tokens, and the official judge reads only the first 512.

@@ -1,5 +1,5 @@
 # Versions the tests were run with (in the build environment, not yet checked on
-# the project lead's Colab runtime: UNVERIFIED there).
+# our Colab runtime: UNVERIFIED there).
 pytest==9.1.1
 numpy==2.5.3
 scipy==1.18.1

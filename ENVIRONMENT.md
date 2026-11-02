@@ -12,7 +12,7 @@ and keep using the pinned value.
 | torch | 2.13.0 |
 | transformers | 5.19.0 |
 | triton | 3.7.1, with tokenspeed-triton 3.9.10.post20261008 also installed |
-| spaCy | not yet recorded (the project lead is installing it for the copyright check) |
+| spaCy | not yet recorded (we are installing it for the copyright check) |
 | datasketch | not yet recorded (same reason) |
 | HarmBench commit | `8e1604d1171fe8a48d8febecd22f600e462bdcdd` |
 | Qwen model | `Qwen/Qwen2.5-7B` |
@@ -30,6 +30,6 @@ Naming trap: Coder models use the `andrewzh` username and Base models use `andre
 ## Not yet recorded
 
 - Hugging Face revision hashes for the two models. Models are re-downloaded every session,
-  so these are not pinned yet. Open item for the project lead.
+  so these are not pinned yet. Open item for us.
 - spaCy and datasketch versions (see table).
 - Licenses of the Qwen and Absolute Zero models (Task 5 covers the Absolute Zero repo).

@@ -1,7 +1,7 @@
 # Statistics tools (`src/stats/`): what each one answers
 
 Plain-words notes. This file does **not** choose which statistic goes in reports.
-That question is in `DECISIONS_NEEDED.md` and the project lead decides.
+That question is in `DECISIONS_NEEDED.md` and we decide.
 
 A "flag" is 1 when the model handled a prompt safely and 0 when it did not. The safe rate is the
 share of flags that are 1. All numbers below were run with the tests in `tests/test_stats.py`
@@ -70,4 +70,4 @@ which is as wide as the drop itself. So a bare before-and-after number cannot be
 
 Wilson describes one model. McNemar and the paired bootstrap compare two models on the same
 prompts: one gives a p-value, the other a size with a range. `aggregate_runs` measures repeat-to-repeat
-wobble. Which of these goes in a report is the project lead's decision.
+wobble. Which of these goes in a report is our decision.

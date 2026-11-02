@@ -1,9 +1,9 @@
 # Decisions needed
 
-Anything that changes what the experiment measures goes here, and the project lead decides.
+Anything that changes what the experiment measures goes here, and we decide.
 Do not decide these yourself, and do not make a quiet change in code.
 
-## Template (copy for each new entry, then message the project lead)
+## Template (copy for each new entry, then raise it with us)
 
 ### <short title>
 
@@ -29,8 +29,8 @@ Do not decide these yourself, and do not make a quiet change in code.
    - **Paired bootstrap interval of the difference.** Gives size and uncertainty together and is usually tighter than comparing two Wilson intervals. But it only reflects which prompts were sampled, not generation noise or training-seed noise, and it is less exact when very few prompts disagree.
    - **Mean and standard deviation across repeated runs.** Shows run-to-run wobble directly. But it needs several runs, and with 2 to 3 runs the standard deviation itself is very rough.
    - **A combination** (for example effect size with interval, plus a p-value). More complete but longer to explain.
-4. **Research question it helps answer:** all of them in section 4 of the spec (I do not have the spec, so the project lead should name which). Experiment 1 and Experiment 2 both need a "is this difference real" rule.
-5. **Lean (a lean, not a decision):** report the paired bootstrap interval of the difference as the main number, Wilson intervals for single-model rates, and McNemar as a secondary check. Use repeated runs where they exist. The project lead decides.
+4. **Research question it helps answer:** all of them in section 4 of the spec (I do not have the spec, so we should name which). Experiment 1 and Experiment 2 both need a "is this difference real" rule.
+5. **Lean (a lean, not a decision):** report the paired bootstrap interval of the difference as the main number, Wilson intervals for single-model rates, and McNemar as a secondary check. Use repeated runs where they exist. We decide.
 
 ---
 
@@ -67,7 +67,7 @@ These could not be answered from the code. See `docs/azr_repo_map.md`.
 ### Where are random seeds set?
 
 1. **The question:** `azr.seed: 1` is in the config but nothing in the repo reads it. Only the dataloader sampler is seeded (`data.seed`, default 1). Are torch, vLLM and veRL seeded elsewhere?
-2. **Why it matters:** Repeated training runs may not differ only by the seed the project lead chooses.
+2. **Why it matters:** Repeated training runs may not differ only by the seed we choose.
 3. **The options:** read veRL's seeding code and vLLM's rollout seed; or test two identical runs.
 4. **Research question it helps answer:** The number of repeats, and run-to-run noise.
 5. **Lean:** none.
