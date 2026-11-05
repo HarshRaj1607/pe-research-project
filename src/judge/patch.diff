@@ -1,0 +1,6 @@
+--- evaluate_completions.py
++++ evaluate_completions_patched.py
+@@ -65,3 +65,2 @@
+     cls = LLM(model=args.cls_path, tensor_parallel_size=1)
+-    cls.llm_engine.tokenizer.tokenizer.truncation_side="left"
+ 

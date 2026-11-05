@@ -49,3 +49,6 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Code, not data: patched HarmBench judge script (its name matches *completions*)
+!src/judge/evaluate_completions_patched.py
