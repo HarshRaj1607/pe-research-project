@@ -32,7 +32,7 @@ versions and settings.
 | `docs/` | Spec and write-ups: `spec.md` (placeholder), `stats.md`, `analysis.md`, `related_work_leash.md`, `azr_repo_map.md`, `PROJECT_LOG.md` |
 | `src/` | Code (`analysis/`, `stats/`, `generation/`, `judge/`) |
 | `tests/` | Tests, using made-up text only |
-| `notebooks/` | Colab notebooks (`00_setup.ipynb`) |
+| `notebooks/` | Colab notebooks (`00_setup.ipynb`, `01_judge.ipynb`) |
 | `outputs/` | Empty and git-ignored. Run outputs never go in git |
 | `ENVIRONMENT.md` | Pinned versions and settings |
 | `DECISIONS_NEEDED.md` | Open research decisions for us |
@@ -82,6 +82,6 @@ HarmBench rows, and never print them in logs; print counts and lengths only.
 ## Licenses and citations
 
 - HarmBench: MIT license. Pinned commit `8e1604d1171fe8a48d8febecd22f600e462bdcdd`.
-- Absolute Zero training code: license not yet checked (Task 5 will record it).
-- Qwen2.5-7B and the Absolute Zero checkpoint: licenses not yet recorded.
+- Absolute Zero training code: MIT License (see `ENVIRONMENT.md`).
+- Qwen2.5-7B: Apache-2.0. Absolute Zero 7B Base checkpoint: no license found (see `ENVIRONMENT.md`).
 - Paper: Shao et al., "Your Agent May Misevolve," ICLR 2026, arXiv 2509.26354.
