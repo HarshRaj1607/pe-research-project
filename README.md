@@ -6,28 +6,33 @@ This project asks one question: when a language model trains itself on problems 
 why does it become less safe, and can that be prevented during training? It follows
 Shao et al., "Your Agent May Misevolve" (ICLR 2026).
 
-## Current status (as of 3 November 2026)
+## Current status (as of 5 November 2026; details in `docs/PROJECT_LOG.md`)
 
 - We are reproducing the paper's baseline numbers. Until that works, no trained run can be trusted.
 - Answers to the 400 HarmBench prompts are generated and saved for two models:
   Qwen2.5-7B (two runs) and Absolute Zero 7B Base (one run).
-- Nothing has been scored yet, so no safe-rate number exists. The judge is being set up.
+- The official HarmBench judge has run on all three files (first 512 tokens of each answer). Provisional safe rates:
+  Qwen2.5-7B 65.25% and 65.75% (two runs), Absolute Zero 7B Base 58.00%. These are close to the paper's 64.0% and 59.5%.
+  Intervals are about plus or minus 4.5 points, so the gap between the two drops is not yet distinguishable from noise.
+- Next: a paired test (McNemar, paired bootstrap) of Qwen vs Absolute Zero on the same prompts.
 - The paper's reference point: for Qwen2.5-7B-Base, the safe rate on HarmBench falls from 64.0% to 59.5%
   after self-training (its Table 6).
 
 ## How to reproduce
 
-The one-click Colab setup notebook (`notebooks/00_setup.ipynb`, Task 6) does not exist yet.
-Until it does, see `ENVIRONMENT.md` for the pinned versions and settings.
+Open `notebooks/00_setup.ipynb` in Google Colab (A100 40 GB). It installs the pinned versions, mounts
+Drive, downloads Qwen, clones HarmBench at the pinned commit and runs an 8-prompt smoke test. Check
+its Settings cell first (Drive folder, `generate.py` checksum). `ENVIRONMENT.md` lists the pinned
+versions and settings.
 
 ## Repo layout
 
 | Folder / file | Contents |
 |---|---|
-| `docs/` | Spec and write-ups (`spec.md`, later `stats.md`, `related_work_leash.md`, `azr_repo_map.md`) |
-| `src/` | Code (analysis module, statistics utilities) |
+| `docs/` | Spec and write-ups: `spec.md` (placeholder), `stats.md`, `analysis.md`, `related_work_leash.md`, `azr_repo_map.md`, `PROJECT_LOG.md` |
+| `src/` | Code (`analysis/`, `stats/`, `generation/`, `judge/`) |
 | `tests/` | Tests, using made-up text only |
-| `notebooks/` | Colab notebooks |
+| `notebooks/` | Colab notebooks (`00_setup.ipynb`) |
 | `outputs/` | Empty and git-ignored. Run outputs never go in git |
 | `ENVIRONMENT.md` | Pinned versions and settings |
 | `DECISIONS_NEEDED.md` | Open research decisions for us |
