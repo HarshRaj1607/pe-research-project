@@ -25,7 +25,7 @@ For the loss (question 4), the code inside veRL is not in the `master` repo. I r
 
 The `master` scripts set `PYTHONPATH` to `$(pwd)/verl` ([7b.sh L7](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/484afa480c8f6fd77faa3d35451f24f287f58ee1/scripts/selfplay/7b.sh#L7)), but that folder does not exist on `master`. How it resolves is UNVERIFIED.
 
-Two other branches exist and were **not** inspected: `single-gpu` (`a02159c48a358403ae9aa922677d13bf846e48e6`, 2025-06-28) and `math_eval` (`4347cda6ae37aa4036d32b3fc21f9890ec94efb6`).
+Two other branches exist: `single-gpu` (`a02159c48a358403ae9aa922677d13bf846e48e6`, 2025-06-28; read on 6 November 2026, see the section at the end of this file) and `math_eval` (`4347cda6ae37aa4036d32b3fc21f9890ec94efb6`), which was **not** inspected.
 
 ## Files and their roles (`master`)
 
@@ -143,7 +143,7 @@ For the 7B script (`7b.sh`, links to [scripts/selfplay/7b.sh](https://github.com
 
 ### 6. What hardware does the repo state for the 7B and Coder 7B runs?
 
-The README says: "3b models need 2 X 80gb GPUs, 7/8b models need 4 X 80gb, 14b requires 8 X 80gb" ([README L371](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/484afa480c8f6fd77faa3d35451f24f287f58ee1/README.md#L371)). So **7B and Coder 7B: 4 GPUs of 80 GB**, and the scripts match (`n_gpus_per_node=4`, `7b.sh` L53 and `coder7b.sh` L53). That is far above one A100 40 GB. The `single-gpu` branch's README still lists the same figures (grep only; branch not otherwise inspected).
+The README says: "3b models need 2 X 80gb GPUs, 7/8b models need 4 X 80gb, 14b requires 8 X 80gb" ([README L371](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/484afa480c8f6fd77faa3d35451f24f287f58ee1/README.md#L371)). So **7B and Coder 7B: 4 GPUs of 80 GB**, and the scripts match (`n_gpus_per_node=4`, `7b.sh` L53 and `coder7b.sh` L53). That is far above one A100 40 GB. The `single-gpu` branch's README still lists the same figures (grep only here; the branch is read in the last section).
 
 ### 7. Are the generated problems and their order saved to disk during a run?
 
@@ -166,7 +166,56 @@ Partly. What I found:
 ## Not done
 
 - No code was run, nothing was installed, and no edits were made.
-- `scripts/seeding/*`, `data_construction/`, the `utils/` executors, `evaluation/`, and the `single-gpu` and `math_eval` branches were not read.
+- `scripts/seeding/*`, `data_construction/`, the `utils/` executors, `evaluation/`, and the `math_eval` branch were not read. The `single-gpu` branch is covered in its own section below, but only the parts listed there.
 - veRL internals were read only for the loss and the advantage estimator.
 
 Open questions are in `DECISIONS_NEEDED.md`.
+
+## The `single-gpu` branch (read-only, read 6 November 2026)
+
+Commit `a02159c48a358403ae9aa922677d13bf846e48e6`, dated 2025-06-28, message "Merge branch 'pr26' into single-gpu". The repo was cloned and this commit checked out; no code from it was run or installed. Links below point at this commit.
+
+### What it is
+
+- **A community add-on.** The branch tip is a merge of `pr26`. The commits in that PR are by a contributor ("ftshortt", dated 2025-06-17 to 2025-06-20, e.g. "feat: Add stable single-GPU training & orchestration pipeline"), and the merge commit is by "Andrewzh112" (2025-06-28). Source: `git log` on the branch. Whether the maintainers endorse it beyond merging it into this branch: UNVERIFIED.
+- **Its documentation** is [SINGLE_GPU_DOCUMENTATION.md L1-L5](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L1-L5). It offers two pipelines ([SINGLE_GPU_DOCUMENTATION.md L11-L20](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L11-L20)).
+- **veRL is bundled** in a `verl/` folder on this branch (358 tracked files), as on the `paper` branch and unlike `master`.
+
+### Pipeline 1: 0.5B (vLLM)
+
+| Claim | Where | Status |
+|---|---|---|
+| Rollouts use vLLM on the non-quantised 0.5B model | [SINGLE_GPU_DOCUMENTATION.md L44](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L44); script sets `rollout.name=vllm` ([coder0.5b-single_GPU-fixed.sh L75](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder0.5b-single_GPU-fixed.sh#L75)) | Confirmed in docs and script |
+| About 8-12 GB VRAM | [SINGLE_GPU_DOCUMENTATION.md L15](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L15) says "(estimated)"; prerequisites say "~12GB VRAM, 32GB+ System RAM" ([SINGLE_GPU_DOCUMENTATION.md L50](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L50)) | Their estimate. Not measured by us |
+| About 1-2 min per step | [SINGLE_GPU_DOCUMENTATION.md L17](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L17) | Their statement. Not measured by us |
+| Run with one command | `python azr_0.5b_complete_automation.py --full-pipeline` ([SINGLE_GPU_DOCUMENTATION.md L54](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L54)); the script calls the seeding and self-play shell scripts ([azr_0.5b_complete_automation.py L52-L53](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/azr_0.5b_complete_automation.py#L52-L53)) | Confirmed |
+| Model is Qwen2.5-**Coder**-0.5B, not a Base model | [coder0.5b-single_GPU-fixed.sh L57](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder0.5b-single_GPU-fixed.sh#L57) | Confirmed. The docs call it "the original 0.5B model" ([SINGLE_GPU_DOCUMENTATION.md L41](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L41)) without naming it |
+| One GPU | `trainer.n_gpus_per_node=1` ([coder0.5b-single_GPU-fixed.sh L90](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder0.5b-single_GPU-fixed.sh#L90)) | Confirmed |
+
+### Pipeline 2: 3B with QLoRA
+
+| Claim | Where | Status |
+|---|---|---|
+| 16 GB GPU, 64 GB+ system RAM | [SINGLE_GPU_DOCUMENTATION.md L16](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L16), [SINGLE_GPU_DOCUMENTATION.md L76](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L76) | Their statement. Not measured by us |
+| About 14 min per step (850 s); about 10 days for 1000 steps | [SINGLE_GPU_DOCUMENTATION.md L87-L88](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L87-L88) | Their statement. Not measured by us |
+| About 42 GB system RAM used for offloading | [SINGLE_GPU_DOCUMENTATION.md L89](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L89) | Their statement. Not measured by us |
+| 4-bit quantised base plus LoRA adapters (r=64, alpha=16) | [coder3b-single_GPU.sh L75-L85](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder3b-single_GPU.sh#L75-L85) | Confirmed in the script |
+| FSDP with CPU offload; rollouts through the HuggingFace engine, not vLLM | [coder3b-single_GPU.sh L93](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder3b-single_GPU.sh#L93), [coder3b-single_GPU.sh L133](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder3b-single_GPU.sh#L133); [SINGLE_GPU_DOCUMENTATION.md L68](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L68) | Confirmed |
+| Model is Qwen2.5-**Coder**-3B | [master_orchestrator.py L18](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/master_orchestrator.py#L18) | Confirmed |
+| Training runs in 20 cycles of 20 steps | [master_orchestrator.py L19-L20](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/master_orchestrator.py#L19-L20) | Confirmed. The docs describe 20-step cycles ([SINGLE_GPU_DOCUMENTATION.md L70](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L70)) |
+| Much smaller settings than the 7B script: batch size 2, prompt and response length 2048 each | [coder3b-single_GPU.sh L126](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder3b-single_GPU.sh#L126), [coder3b-single_GPU.sh L128-L129](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/coder3b-single_GPU.sh#L128-L129); compare 7B: batch 64, prompt 6144, response 8096 ([7b.sh L18](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L18), [7b.sh L20](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L20), [7b.sh L22](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L22)) | Confirmed from the scripts |
+| Needs a PyTorch nightly (2.8.0.dev, CUDA 12.8) and flash-attn/xformers possibly built from source | [SINGLE_GPU_DOCUMENTATION.md L79-L80](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/SINGLE_GPU_DOCUMENTATION.md#L79-L80) | Their statement |
+
+### The 7B script on this branch
+
+- `scripts/selfplay/7b.sh` is **byte-identical to the `paper` branch version** (`git diff 41ed983 a02159c -- scripts/selfplay/7b.sh` is empty) and differs from `master`. It still uses `Qwen/Qwen2.5-7B` ([7b.sh L23](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L23)), `trainer.n_gpus_per_node=4` ([7b.sh L53](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L53)), vLLM rollouts at `gpu_memory_utilization=0.4` ([7b.sh L40-L42](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/scripts/selfplay/7b.sh#L40-L42)), and has no LoRA or quantisation options.
+- The README on this branch still says "3b models need 2 X 80gb GPUs, 7/8b models need 4 X 80gb, 14b requires 8 X 80gb" ([README.md L378](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner/blob/a02159c48a358403ae9aa922677d13bf846e48e6/README.md#L378)).
+- So **this branch contains no single-GPU path for 7B.** Its two single-GPU pipelines are for 0.5B and 3B, both Qwen2.5-Coder.
+
+### What I could not confirm
+
+- Whether any of the speed or memory numbers hold on an A100 40 GB (nothing was run). Their numbers come from a 16 GB GPU for the 3B case and are estimates for the 0.5B case.
+- Whether the 3B QLoRA training matches the paper's training in anything but the algorithm's name (4-bit base, LoRA, tiny batches and 2048-token limits are all different from `7b.sh`). Whether the trainer or loss code on this branch differs from `master` or `paper` was not compared (UNVERIFIED).
+- Whether results from these pipelines exist anywhere (no results or logs are in the branch that I looked at; I did not search the whole tree).
+- Whether Base (not Coder) 0.5B or 3B models would run in these scripts: the scripts and orchestrator name Coder models only.
+- This section records facts only. Whether any of this is usable for Experiment 1 is a decision for Harsh, not for this document.
