@@ -11,7 +11,7 @@ and keep using the pinned value.
 | vllm | 0.32.0 |
 | torch | 2.13.0 |
 | transformers | 5.19.0 |
-| triton | 3.7.1, with tokenspeed-triton 3.9.10.post20261008 also installed |
+| triton | 3.7.1, with tokenspeed-triton 3.9.10.post20261008 also installed (tokenspeed-triton is UNVERIFIED on the rebuilt runtime: `notebooks/00_setup.ipynb` prints whether it is present but does not require it) |
 | spaCy | 3.8.18, with en_core_web_sm 3.8.0 (HarmBench pins 3.7.2, which cannot be installed on Python 3.13) |
 | datasketch | 1.6.5 (2.0.0 breaks the reference hash files) |
 | numpy (Colab) | 2.4.6 |
@@ -36,4 +36,14 @@ judge setup (`docs/PROJECT_LOG.md`). The judge deviations from the official run 
 
 - Hugging Face revision hashes for the two models. Models are re-downloaded every session,
   so these are not pinned yet. Open item for us.
-- Licenses of the Qwen and Absolute Zero models (Task 5 covers the Absolute Zero repo).
+- The Absolute Zero repo license is recorded in `docs/azr_repo_map.md`. Licenses of other models: see `docs/small_models.md`.
+
+## Licenses (looked up 6 November 2026 on Hugging Face; terms not legally reviewed)
+
+| Item | License as shown | Source |
+|---|---|---|
+| `Qwen/Qwen2.5-7B` | apache-2.0 | [model page](https://huggingface.co/Qwen/Qwen2.5-7B) |
+| `andrewzh2/Absolute_Zero_Reasoner-Base-7b` | **None found.** The profile listing shows no license, and the repo's own page and file list could not be opened with the tools available, so whether it carries a license or model card is UNVERIFIED. (The sibling `andrewzh/Absolute_Zero_Reasoner-Coder-7b` has no LICENSE or README file.) | [listing](https://huggingface.co/andrewzh2/models) |
+| Absolute Zero training code (GitHub) | MIT License (LICENSE file, "Copyright (c) 2025 LeapLab") | [repo](https://github.com/LeapLabTHU/Absolute-Zero-Reasoner) |
+
+The Absolute Zero checkpoint is a fine-tune of a Qwen2.5 model (Apache-2.0), but the absence of a stated license on the checkpoint is not the same as permission. Whether we may redistribute anything trained from it is a question for Harsh, not decided here.
