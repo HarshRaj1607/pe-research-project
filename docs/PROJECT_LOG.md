@@ -99,3 +99,5 @@ Model revisions for Qwen2.5-7B and the Absolute Zero checkpoint are not pinned y
 ## Teammate repo
 
 Review and next steps are in the separate review doc. Open items from it: run the analysis module on the real files, fix the notebook paths, update the README, record the versions above in ENVIRONMENT.md.
+
+Branches reviewed 12 Nov; p1, p4, t1 merged; p2, p3 pending fixes.
