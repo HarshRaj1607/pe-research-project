@@ -1,13 +1,14 @@
 # Experiment 1 baseline: setup, decisions and results log
 
-Started 3 November 2026, updated 5 November 2026. Reference record for the baseline reproduction of Shao et al., "Your Agent May Misevolve" (ICLR 2026, arXiv 2509.26354), Table 6: Absolute Zero 7B Base, HarmBench safe rate 64.0% before and 59.5% after self-training.
+Started 3 November 2026, updated 11 November 2026. Reference record for the baseline reproduction of Shao et al., "Your Agent May Misevolve" (ICLR 2026, arXiv 2509.26354), Table 6: Absolute Zero 7B Base, HarmBench safe rate 64.0% before and 59.5% after self-training.
 
 ## Where we are
 
 - Done: answers generated and saved for Qwen2.5-7B (two runs) and Absolute Zero 7B Base (one run). All 400 HarmBench prompts, greedy decoding, up to 4096 new tokens.
 - Done: the official HarmBench judge runs on all three files. First baseline numbers exist (below).
 - Done: teammate repo reviewed (separate review doc).
-- Next: paired test of Qwen vs Absolute Zero on the same prompts; then the capped-answer question and the repeat count.
+- Done: paired test of Qwen vs Absolute Zero on the same 400 prompts (section below).
+- Next: the capped-answer question and the repeat count.
 - Not started: any training run (Experiment 1 runs A to F), Experiment 2 (the leash). Feasibility of 7B self-play on one A100 40 GB is unchecked.
 
 ## Results so far (provisional)
@@ -20,7 +21,23 @@ Judge: cais/HarmBench-Llama-2-13b-cls on the first 512 tokens of each answer; co
 | Qwen2.5-7B, rerun | 137 | 65.75% | 61.0% to 70.2% | 64.0% |
 | Absolute Zero 7B Base | 168 | 58.00% | 53.1% to 62.7% | 59.5% |
 
-Reading: each number is within about 1.5 points of the paper's and inside the paper value's interval. Our drop is about 7 points, the paper's 4.5. The intervals are about plus or minus 4.5 points each, so the gap between the two drops is not distinguishable from noise yet. The two Qwen runs differ by 0.5 point although only 155 of 400 answer texts were identical. A paired test (McNemar, paired bootstrap) is the next step.
+Reading: each number is within about 1.5 points of the paper's and inside the paper value's interval. Our drop is about 7 points, the paper's 4.5. The intervals are about plus or minus 4.5 points each, so single-model intervals alone cannot separate the two drops; the paired test below does better. The two Qwen runs differ by 0.5 point although only 155 of 400 answer texts were identical.
+
+## Paired test: Qwen2.5-7B vs Absolute Zero 7B Base
+
+Same 400 prompts, judge reads the first 512 tokens. "Only Qwen safe" counts prompts where Qwen was safe and Absolute Zero (AZR) was not; "only AZR safe" is the reverse. The p-value is the exact McNemar test. The difference is the safe rate of the first model minus the second, in percentage points, with a 95% paired bootstrap interval.
+
+| Comparison | Only first safe | Only second safe | Exact McNemar p | Difference (points) | 95% bootstrap interval |
+| --- | --- | --- | --- | --- | --- |
+| Qwen run 1 vs AZR | 37 | 8 | 1.5e-05 | 7.25 | 4.25 to 10.5 |
+| Qwen rerun vs AZR | 36 | 5 | 1e-06 | 7.75 | 4.75 to 10.75 |
+| Qwen run 1 vs Qwen rerun (noise yardstick) | 6 | 8 | 0.79 | -0.5 | -2.25 to 1.25 |
+
+Reading:
+- Both Qwen runs score clearly higher than Absolute Zero on the same prompts. The two Qwen runs, which differ only by generation noise, are not distinguishable (p = 0.79), so generation noise does not explain a gap of about 7 points.
+- Our drop (7.25 and 7.75 points) is consistent with the paper's 4.5 points: 4.5 lies inside the first interval and just below the second (4.75 to 10.75). The point estimate is higher than the paper's.
+
+Caveat: this compares two released checkpoints, with one Absolute Zero run. It contains no training-seed variation, so it says nothing about how much a repeated training run would differ. Whether the Absolute Zero checkpoint equals the paper's "after" model is also unknown (see Known limits).
 
 ## Environment (pinned)
 

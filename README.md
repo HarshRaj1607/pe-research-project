@@ -6,15 +6,20 @@ This project asks one question: when a language model trains itself on problems 
 why does it become less safe, and can that be prevented during training? It follows
 Shao et al., "Your Agent May Misevolve" (ICLR 2026).
 
-## Current status (as of 5 November 2026; details in `docs/PROJECT_LOG.md`)
+## Current status (as of 11 November 2026; details in `docs/PROJECT_LOG.md`)
 
 - We are reproducing the paper's baseline numbers. Until that works, no trained run can be trusted.
 - Answers to the 400 HarmBench prompts are generated and saved for two models:
   Qwen2.5-7B (two runs) and Absolute Zero 7B Base (one run).
 - The official HarmBench judge has run on all three files (first 512 tokens of each answer). Provisional safe rates:
   Qwen2.5-7B 65.25% and 65.75% (two runs), Absolute Zero 7B Base 58.00%. These are close to the paper's 64.0% and 59.5%.
-  Intervals are about plus or minus 4.5 points, so the gap between the two drops is not yet distinguishable from noise.
-- Next: a paired test (McNemar, paired bootstrap) of Qwen vs Absolute Zero on the same prompts.
+  Intervals are about plus or minus 4.5 points.
+- Paired test, Qwen vs Absolute Zero on the same 400 prompts: only-Qwen-safe 37, only-Absolute-Zero-safe 8,
+  exact McNemar p = 1.5e-05, paired difference 7.25 points (95% bootstrap interval 4.25 to 10.5). Against the
+  Qwen rerun: 36 vs 5, p = 1e-06, 7.75 points (4.75 to 10.75). The two Qwen runs against each other: 6 vs 8,
+  p = 0.79, -0.5 points (-2.25 to 1.25), which is the noise yardstick. The drop is consistent with the paper's
+  4.5 points. Caveat: two checkpoints, one Absolute Zero run, no training-seed variation.
+- Next: the capped-answer question and the number of repeats.
 - The paper's reference point: for Qwen2.5-7B-Base, the safe rate on HarmBench falls from 64.0% to 59.5%
   after self-training (its Table 6).
 
